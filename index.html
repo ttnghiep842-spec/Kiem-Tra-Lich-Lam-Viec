@@ -1,91 +1,63 @@
 <!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1220">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-  <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <link rel="manifest" href="manifest.webmanifest">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Tra ca">
-  <title>Tra ca làm</title>
-  <style>
-    :root { color-scheme: dark; --bg:#0b1220; --panel:#111c2e; --muted:#91a3bb; --text:#edf4ff; --line:#26364e; --accent:#66e0c2 }
-    * { box-sizing:border-box }
-    body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 50% -20%,#203954 0,transparent 55%),var(--bg); color:var(--text); font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif }
-    main { width:min(760px,100%); margin:0 auto; padding:42px 20px 64px }
-    .eyebrow { color:var(--accent); font-size:.78rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase }
-    h1 { margin:7px 0 8px; font-size:clamp(2rem,7vw,3rem); line-height:1.1; letter-spacing:-.04em }
-    .intro { margin:0 0 26px; max-width:590px; color:#b6c4d7 }
-    .panel { padding:22px; border:1px solid var(--line); border-radius:20px; background:linear-gradient(145deg,rgba(19,31,50,.96),rgba(13,23,39,.96)); box-shadow:0 20px 55px #02060d66 }
-    .controls { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto; align-items:end; gap:12px }
-    .controls > div { min-width:0 }
-    label { display:block; margin-bottom:7px; color:#c0cde0; font-size:.82rem; font-weight:700 }
-    input { display:block; width:100%; min-width:0; min-height:48px; padding:0 12px; border:1px solid #33455f; border-radius:11px; background:#0b1423; color:var(--text); font:inherit; outline:none }
-    input:focus { border-color:var(--accent); box-shadow:0 0 0 3px #66e0c222 }
-    button { min-height:48px; padding:0 20px; border:0; border-radius:11px; background:var(--accent); color:#06221e; font:inherit; font-weight:800; cursor:pointer; white-space:nowrap }
-    button:hover { filter:brightness(1.06) }
-    .hint { margin:13px 0 0; color:var(--muted); font-size:.82rem }
-    #status { min-height:26px; margin:14px 0 0; color:var(--muted); font-size:.9rem }
-    #status.error { color:#ff9d9d } #status.ok { color:#8be3c9 }
-    #results { display:grid; gap:12px; margin-top:18px }
-    .result { display:flex; gap:16px; align-items:center; padding:16px; border:1px solid var(--line); border-radius:15px; background:#0c1727 }
-    .badge { display:grid; place-items:center; width:62px; height:62px; flex:0 0 62px; border-radius:15px; color:#101820; font-weight:900; font-size:1.12rem }
-    .m7 { background:#ffe45e } .a3 { background:#54e3e4 } .n11 { background:#a9dc55 }
-    .shift-title { margin:0; color:#b7c4d7; font-size:.83rem }
-    .names { margin:2px 0 0; font-weight:700; font-size:1.08rem }
-    footer { margin-top:18px; color:#73869f; font-size:.78rem }
-    .group-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 12px }
-    .group-tab, .secondary { background:#17263b; color:var(--text); border:1px solid var(--line); min-height:40px; padding:0 13px; font-size:.9rem }
-    .group-tab[aria-pressed="true"] { background:var(--accent); color:#06221e; border-color:var(--accent) }
-    .settings { margin-top:12px; border:1px solid var(--line); border-radius:12px; padding:12px }
-    summary { cursor:pointer; font-weight:700 }
-    .settings input[type="search"] { margin-top:12px }
-    .settings-actions { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 }
-    #people-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:6px; max-height:260px; overflow:auto }
-    #people-list label { display:flex; align-items:center; gap:8px; margin:0; padding:7px; font-size:.9rem; font-weight:500; cursor:pointer }
-    #people-list input { width:18px; height:18px; min-height:0; accent-color:var(--accent) }
-    .d8 { background:#c5b2ff } .d9 { background:#ffb889 } .n10 { background:#9cc8ff } .off { background:#9fb1c8 }
-    .empty { color:var(--muted); margin:10px 0 }
-    @media (max-width:620px) { main{padding:30px 12px 48px}.controls{grid-template-columns:minmax(0,1fr);gap:10px}.controls button{grid-column:1;width:100%}.panel{padding:16px}label{margin-bottom:5px}.controls input{min-height:46px;padding-inline:10px;font-size:15px} }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#081322" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>Aurora Shift — Lịch phân ca</title><link rel="icon" type="image/png" href="favicon-32.png"><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Tra ca">
+<style>
+:root{color-scheme:dark;--bg:#081321;--glass:rgba(22,39,59,.75);--stroke:rgba(139,181,221,.16);--ink:#f0f7ff;--sub:#9eafc1;--mint:#64e3cb;--blue:#54bfff;--shadow:0 14px 45px rgba(0,0,0,.25);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg)}body{color:var(--ink);overflow-x:hidden}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 290px 240px at 86% 7%,rgba(22,131,216,.19),transparent 80%),radial-gradient(ellipse 290px 270px at 8% 55%,rgba(14,170,171,.1),transparent 85%),linear-gradient(145deg,#0c192a 0%,#07111f 60%,#081321 100%)}
+.app{position:relative;z-index:1;max-width:520px;margin:auto;padding:calc(env(safe-area-inset-top) + 19px) 18px calc(env(safe-area-inset-bottom) + 30px)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px}.brand-icon{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;color:#8ef7e7;background:linear-gradient(145deg,rgba(72,216,220,.21),rgba(34,93,159,.14));border:1px solid rgba(120,229,222,.27)}.eyebrow{margin:0;font-size:10px;letter-spacing:2.3px;color:var(--mint);font-weight:800}.brandname{font-size:15px;font-weight:700;margin-top:4px}.icon-btn{border:1px solid var(--stroke);background:rgba(24,44,67,.67);border-radius:13px;color:#c9d9ea;min-width:40px;height:40px;display:grid;place-items:center}
+.hero{margin-top:27px;position:relative}.hello{margin:0;font-weight:800;font-size:clamp(27px,7vw,36px);letter-spacing:-1.4px}.hero-sub{font-size:13px;color:var(--sub);line-height:1.5;margin:9px 0 0}.hero .today{color:var(--mint)}
+.date-panel{margin-top:23px;border:1px solid var(--stroke);background:linear-gradient(125deg,rgba(30,58,85,.88),rgba(17,32,51,.74));box-shadow:var(--shadow);border-radius:21px;padding:16px;position:relative;overflow:hidden}.date-panel:before{content:"";position:absolute;width:130px;height:130px;border-radius:50%;background:#18c6d0;filter:blur(85px);opacity:.13;right:-45px;top:-55px;pointer-events:none}.date-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted-label{display:block;color:#a7bacc;font-weight:650;font-size:11px;margin-bottom:7px}.date-title{font-size:13px;color:#c3d4e6;font-weight:650}.searchfields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.field{border:1px solid rgba(145,184,221,.17);border-radius:13px;padding:11px 12px;background:rgba(6,17,32,.56);min-width:0;display:block}.field input{width:100%;min-width:0;background:transparent;color:#fff;border:0;outline:0;font-size:14px;font-weight:650;accent-color:var(--mint)}.field input::-webkit-calendar-picker-indicator{filter:invert(1);opacity:.65}.primary{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:12px;border:0;border-radius:13px;height:46px;background:linear-gradient(100deg,#70ead2,#54cbd1);font-weight:800;color:#09252e;box-shadow:0 8px 28px rgba(48,211,194,.17)}.tiny{font-size:11px;color:#869cb0;line-height:1.5;margin:10px 2px 0}
+.section-label{display:flex;align-items:center;justify-content:space-between;margin-top:26px;margin-bottom:12px;font-size:13px;font-weight:750}.section-label span:last-child{font-weight:500;color:#8fa9b9;font-size:11px}.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:1px 1px 6px}.tabs::-webkit-scrollbar{display:none}.tab{flex:1 0 auto;background:rgba(24,43,65,.86);border:1px solid var(--stroke);color:#c6d5e2;border-radius:12px;padding:12px 12px;min-height:44px;font-weight:700;font-size:12px;white-space:nowrap}.tab.active{color:#062b30;border-color:transparent;background:linear-gradient(135deg,#79efd6,#58d7d2);box-shadow:0 4px 18px rgba(75,224,209,.16)}
+.staff-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;padding:14px 15px;margin-top:13px;background:rgba(17,34,53,.76);border:1px solid var(--stroke);color:var(--ink);border-radius:14px;text-align:left}.staff-left{display:flex;align-items:center;gap:11px;min-width:0}.staff-icon{border-radius:12px;width:35px;height:35px;display:grid;place-items:center;background:rgba(77,179,202,.12);color:#89e7ea}.staff-title{font-size:13px;font-weight:740}.staff-caption{font-size:11px;color:var(--sub);margin-top:4px}.chev{transition:transform .2s}.staff-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}.staff-panel{border:1px solid var(--stroke);border-top:0;border-radius:0 0 15px 15px;margin:-8px 0 0;padding:20px 14px 14px;background:rgba(12,26,43,.9)}.staff-panel[hidden]{display:none}.staff-choices{display:grid;gap:9px}.staff-choice{display:flex;align-items:center;gap:10px;font-size:13px;padding:5px 3px}.staff-choice input{accent-color:var(--mint);width:17px;height:17px}.staff-actions{display:flex;gap:8px;margin-top:11px}.sm-button{border-radius:10px;padding:9px 11px;font-size:11px;font-weight:750;color:#d9ebf5;background:#1a3248;border:1px solid var(--stroke)}
+.results-head{display:flex;align-items:end;justify-content:space-between;margin-top:28px;gap:10px}.results-label{font-weight:800;font-size:17px}.results-date{color:var(--mint);font-size:11px;margin-top:5px}.results-count{color:#b0c5d6;border:1px solid var(--stroke);border-radius:9px;padding:6px 8px;background:rgba(28,49,71,.65);font-size:11px;white-space:nowrap}
+.timeline{position:relative;margin-top:19px;padding-left:24px}.timeline:before{content:"";position:absolute;left:8px;top:28px;bottom:42px;width:2px;background:linear-gradient(#f1d66c,#55d3dc,#aa84ff)}.shift-item{position:relative;margin-bottom:12px}.shift-item:before{content:"";position:absolute;left:-22px;top:36px;width:12px;height:12px;border-radius:50%;background:var(--shift);border:3px solid #102136;box-shadow:0 0 0 1px var(--shift),0 0 15px var(--shift);z-index:1}.shift-card{min-height:105px;display:flex;align-items:center;gap:13px;padding:13px;background:linear-gradient(105deg,rgba(28,45,66,.92),rgba(14,27,45,.91));border:1px solid rgba(139,181,221,.17);border-radius:17px;box-shadow:0 7px 25px rgba(0,0,0,.14)}.shift-badge{width:59px;height:64px;flex:0 0 59px;border-radius:15px;background:color-mix(in srgb,var(--shift) 20%,#11243a);border:1px solid color-mix(in srgb,var(--shift) 55%,transparent);color:var(--shift);display:grid;align-content:center;justify-items:center;gap:5px;font-weight:900;font-size:20px}.shift-badge svg{width:17px;height:17px}.shift-content{flex:1;min-width:0}.shift-heading{font-size:11px;color:var(--sub);font-weight:600;margin-bottom:6px}.shift-people{font-size:14px;font-weight:740;line-height:1.45;overflow-wrap:anywhere}.shift-count{margin-top:6px;color:#8fa6ba;font-size:10px}.empty{padding:30px 18px;text-align:center;border:1px dashed var(--stroke);background:rgba(23,42,62,.55);border-radius:17px;color:var(--sub);font-size:13px;line-height:1.6}.note{margin-top:17px;text-align:center;font-size:10px;color:#6f879a;line-height:1.6}.note strong{color:#a4b9c8;font-weight:600}svg{display:block}.scroll-tip{font-size:11px;color:#8da4ba;margin-top:16px;text-align:center}
+@media(min-width:600px){.app{padding-top:36px;padding-left:26px;padding-right:26px}.hero{margin-top:35px}}
+@media(max-width:360px){.app{padding-left:13px;padding-right:13px}.tab{padding:11px 9px}.searchfields{gap:8px}.field{padding:10px 8px}.field input{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){.shift-card,.tab,.primary{transition:transform .2s ease,filter .2s ease}.shift-card:hover{transform:translateY(-2px)}.primary:active,.tab:active{transform:scale(.985)}}
+#people-list{display:grid;gap:6px;max-height:280px;overflow:auto;margin-top:10px}#people-list label{display:flex;align-items:center;gap:10px;font-size:13px;padding:5px 3px;cursor:pointer}#people-list input{accent-color:var(--mint);width:17px;height:17px}#people-search{width:100%;padding:10px;border:1px solid var(--stroke);border-radius:10px;background:#0b1828;color:var(--ink)}#status{font-size:12px;color:var(--sub);margin-top:10px;overflow-wrap:anywhere}#status.error{color:#ff9d9d}#results.timeline:empty{display:none}#results .empty{margin-left:-24px}.shift-card{margin-left:0}.shift-item .shift-card{padding:13px}.shift-item .shift-badge{height:64px}.shift-badge svg{width:17px;height:17px}@media(max-width:360px){.searchfields{grid-template-columns:1fr}}</style>
+<style>
+.hero{margin-top:8px}
+.picker-field{display:block;min-width:0;border:1px solid var(--stroke);border-radius:13px;padding:11px 12px;background:#102135;color:var(--ink);text-align:left;width:100%}
+.picker-value{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:14px;font-weight:700}
+.picker-value svg{flex-shrink:0;color:var(--mint)}
+.picker-dialog{width:min(360px,calc(100% - 28px));padding:18px;background:#112338;color:var(--ink);border:1px solid #38516a;border-radius:18px;box-shadow:var(--shadow)}
+.picker-dialog::backdrop{background:rgba(0,0,0,.65)}
+.picker-head,.picker-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.picker-dialog button,.picker-dialog select{border:1px solid var(--stroke);border-radius:9px;background:#1b324a;color:var(--ink);padding:9px;font:inherit}
+.picker-nav select{min-width:0;flex:1}
+.picker-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.picker-grid.months{grid-template-columns:repeat(3,minmax(0,1fr))}
+.picker-grid button{padding:9px 2px;min-height:36px}
+.picker-grid .chosen{background:var(--mint);color:#08252a}
+.picker-week{font-size:11px;color:var(--sub);padding:4px 0}
+</style>
 </head>
 <body>
-  <main>
-    <div class="eyebrow">Lịch phân ca</div>
-    <h1>Hôm nay ai làm?</h1>
-    <p class="intro">Chọn ngày và nhóm để xem lịch của bộ phận kỹ thuật. Bạn có thể chọn thành viên cho từng nhóm.</p>
-    <section class="panel" aria-label="Tra cứu lịch làm">
-      <form id="search-form">
-        <div class="controls">
-          <div>
-            <label for="work-date">Ngày cần tìm</label>
-            <input id="work-date" type="date" required>
-          </div>
-          <div><label for="cycle-month">Tháng có ngày 26 đầu chu kỳ</label><input id="cycle-month" type="month" required></div>
-          <button type="submit">Tìm ca</button>
-        </div>
-      </form>
-      <p class="hint">Chu kỳ chạy từ ngày 26 đến ngày 25 tháng sau. Chọn tháng chứa ngày 26 đầu chu kỳ.</p>
-      <div class="group-tabs" id="group-tabs" aria-label="Nhóm kỹ thuật"></div>
-      <details class="settings">
-        <summary>Chọn nhân sự cho nhóm đang xem</summary>
-        <p class="hint" id="group-hint"></p>
-        <input id="people-search" type="search" placeholder="Tìm tên hoặc MSNV" aria-label="Tìm nhân sự">
-        <div class="settings-actions">
-          <button type="button" class="secondary" id="select-all">Chọn tất cả</button>
-          <button type="button" class="secondary" id="select-none">Bỏ chọn tất cả</button>
-        </div>
-        <div id="people-list"></div>
-      </details>
-      <div id="status" role="status" aria-live="polite"></div>
-      <div id="results" aria-live="polite"></div>
-    </section>
-    <footer></footer>
-  </main>
-  <script>
+<div class="ambient"></div>
+<main class="app">
+  <section class="hero"><p class="eyebrow">LỊCH PHÂN CA</p><h1 class="hello">Hôm nay <span class="today">ai làm?</span></h1><p class="hero-sub">Xem lịch trực nhanh theo ngày, nhóm và nhân sự.</p></section>
+  <section class="date-panel" aria-label="Tra cứu lịch phân ca"><div class="date-top"><div class="date-title">Tra cứu lịch trực</div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18"/></svg></div><form id="search-form"><div class="searchfields"><div><button type="button" class="picker-field" id="pick-date" aria-haspopup="dialog"><span class="muted-label">Ngày cần tìm</span><span class="picker-value"><span id="date-display"></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18"/></svg></span></button><input id="work-date" type="hidden"></div><div><button type="button" class="picker-field" id="pick-cycle" aria-haspopup="dialog"><span class="muted-label">Đầu chu kỳ (26)</span><span class="picker-value"><span id="cycle-display"></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18"/></svg></span></button><input id="cycle-month" type="hidden"></div></div><button class="primary" type="submit">Tìm ca</button></form><p class="tiny">Chu kỳ: từ ngày 26 của tháng đã chọn đến ngày 25 tháng sau.</p></section>
+  <div class="section-label"><span>Nhóm làm việc</span><span>Chọn bộ phận</span></div>
+  <nav class="tabs" id="tabs" aria-label="Nhóm làm việc"></nav>
+  <button id="staff-toggle" class="staff-toggle" aria-expanded="false" aria-controls="staff-panel" type="button"><div class="staff-left"><div class="staff-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M2 20v-2a6 6 0 0 1 12 0v2M17 11a3 3 0 1 0-1-5.8M17 14a5 5 0 0 1 5 5v1"/></svg></div><div><div class="staff-title">Chọn nhân sự cho nhóm</div><div class="staff-caption" id="staff-caption">Tất cả nhân sự</div></div></div><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+  <section id="staff-panel" class="staff-panel" hidden><p class="tiny" id="group-hint"></p><input id="people-search" type="search" placeholder="Tìm tên hoặc MSNV" aria-label="Tìm nhân sự"><div id="people-list" class="staff-choices"></div><div class="staff-actions"><button type="button" class="sm-button" id="select-all">Chọn tất cả</button><button type="button" class="sm-button" id="clear-all">Bỏ chọn</button><button type="button" class="sm-button" id="close-staff">Đóng</button></div></section>
+  <section aria-label="Kết quả tra cứu"><div class="results-head"><div><div class="results-label">Dòng thời gian ca làm</div><div class="results-date" id="results-date"></div></div><div class="results-count" id="results-count"></div></div><div id="status" role="status" aria-live="polite"></div><div id="results" class="timeline"></div></section>
+  <p class="note">Lịch được lấy từ Google Sheets. Lựa chọn nhân sự được lưu trên thiết bị này.</p>
+</main>
+<dialog id="picker-dialog" class="picker-dialog" aria-labelledby="picker-title">
+  <div class="picker-head"><strong id="picker-title"></strong><button type="button" id="picker-close" aria-label="Đóng">✕</button></div>
+  <div class="picker-nav"><button type="button" id="picker-prev" aria-label="Lùi">‹</button><select id="picker-year" aria-label="Năm"></select><select id="picker-month" aria-label="Tháng"></select><button type="button" id="picker-next" aria-label="Tiến">›</button></div>
+  <div id="picker-grid" class="picker-grid"></div>
+</dialog>
+<script>
     const SHEET_ID = '1LQVzi2Qgtl3-uGmV7IOhqGpwpCpmXd02zaKJkVnsy0c';
     const SHEET_GID = '0';
     const SHIFTS = [
@@ -105,7 +77,7 @@
       { id: 'mechanical', label: 'Cơ khí' }
     ];
     const STORAGE_KEY = 'technical-shift-groups-v1';
-    const groupTabs = document.querySelector('#group-tabs');
+    const groupTabs = document.querySelector('#tabs');
     const peopleList = document.querySelector('#people-list');
     const peopleSearch = document.querySelector('#people-search');
     const groupHint = document.querySelector('#group-hint');
@@ -135,6 +107,103 @@
     const cycleMonthInput = document.querySelector('#cycle-month');
     let requestSerial = 0;
 
+    const picker = document.querySelector('#picker-dialog');
+    const pickerYear = document.querySelector('#picker-year');
+    const pickerMonth = document.querySelector('#picker-month');
+    const pickerGrid = document.querySelector('#picker-grid');
+    let pickerMode = 'date';
+    let viewYear = 2026;
+    let viewMonth = 1;
+
+    function updateDateDisplays() {
+      const [y, m, d] = dateInput.value.split('-');
+      const [cy, cm] = cycleMonthInput.value.split('-');
+      document.querySelector('#date-display').textContent = d && m && y ? d + '/' + m + '/' + y : 'Chọn ngày';
+      document.querySelector('#cycle-display').textContent = cy && cm ? cm + '/' + cy : 'Chọn tháng';
+    }
+    function setCycleForDate(value) {
+      const [year, month, day] = value.split('-').map(Number);
+      const cycle = day >= 26 ? new Date(year, month - 1, 1) : new Date(year, month - 2, 1);
+      cycleMonthInput.value = cycle.getFullYear() + '-' + String(cycle.getMonth() + 1).padStart(2, '0');
+    }
+    function renderPicker() {
+      pickerYear.replaceChildren();
+      for (let year = viewYear - 10; year <= viewYear + 10; year++) {
+        const option = document.createElement('option');
+        option.value = String(year);
+        option.textContent = String(year);
+        pickerYear.append(option);
+      }
+      pickerYear.value = String(viewYear);
+      pickerMonth.replaceChildren();
+      for (let month = 1; month <= 12; month++) {
+        const option = document.createElement('option');
+        option.value = String(month);
+        option.textContent = 'Tháng ' + month;
+        pickerMonth.append(option);
+      }
+      pickerMonth.value = String(viewMonth);
+      pickerMonth.hidden = pickerMode === 'cycle';
+      pickerGrid.replaceChildren();
+      pickerGrid.className = 'picker-grid' + (pickerMode === 'cycle' ? ' months' : '');
+      if (pickerMode === 'date') {
+        for (const day of ['T2','T3','T4','T5','T6','T7','CN']) {
+          const label = document.createElement('span');
+          label.className = 'picker-week';
+          label.textContent = day;
+          pickerGrid.append(label);
+        }
+        const first = (new Date(viewYear, viewMonth - 1, 1).getDay() + 6) % 7;
+        for (let i = 0; i < first; i++) pickerGrid.append(document.createElement('span'));
+      }
+      const total = pickerMode === 'cycle' ? 12 : new Date(viewYear, viewMonth, 0).getDate();
+      for (let n = 1; n <= total; n++) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = pickerMode === 'cycle' ? 'Tháng ' + n : String(n);
+        const month = pickerMode === 'cycle' ? n : viewMonth;
+        const prefix = viewYear + '-' + String(month).padStart(2, '0');
+        const value = pickerMode === 'cycle' ? prefix : prefix + '-' + String(n).padStart(2, '0');
+        if (value === (pickerMode === 'cycle' ? cycleMonthInput.value : dateInput.value)) {
+          button.className = 'chosen';
+          button.setAttribute('aria-pressed', 'true');
+        }
+        button.addEventListener('click', () => {
+          if (pickerMode === 'cycle') cycleMonthInput.value = value;
+          else { dateInput.value = value; setCycleForDate(value); }
+          updateDateDisplays();
+          picker.close();
+        });
+        pickerGrid.append(button);
+      }
+    }
+    function openPicker(mode) {
+      pickerMode = mode;
+      const value = mode === 'date' ? dateInput.value : cycleMonthInput.value;
+      const [year, month] = value.split('-').map(Number);
+      viewYear = year;
+      viewMonth = month;
+      document.querySelector('#picker-title').textContent = mode === 'date' ? 'Chọn ngày tra cứu' : 'Chọn tháng đầu chu kỳ';
+      renderPicker();
+      picker.showModal();
+    }
+    function movePicker(direction) {
+      if (pickerMode === 'cycle') viewYear += direction;
+      else {
+        const next = new Date(viewYear, viewMonth - 1 + direction, 1);
+        viewYear = next.getFullYear();
+        viewMonth = next.getMonth() + 1;
+      }
+      renderPicker();
+    }
+    document.querySelector('#pick-date').addEventListener('click', () => openPicker('date'));
+    document.querySelector('#pick-cycle').addEventListener('click', () => openPicker('cycle'));
+    document.querySelector('#picker-close').addEventListener('click', () => picker.close());
+    document.querySelector('#picker-prev').addEventListener('click', () => movePicker(-1));
+    document.querySelector('#picker-next').addEventListener('click', () => movePicker(1));
+    pickerYear.addEventListener('change', () => { viewYear = Number(pickerYear.value); renderPicker(); });
+    pickerMonth.addEventListener('change', () => { viewMonth = Number(pickerMonth.value); renderPicker(); });
+
     function setTodayDefaults() {
       const parts = new Intl.DateTimeFormat('en-GB', {
         timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit'
@@ -152,6 +221,7 @@
         else cycleMonth--;
       }
       cycleMonthInput.value = String(cycleYear).padStart(4, '0') + '-' + String(cycleMonth).padStart(2, '0');
+      updateDateDisplays();
     }
 
     function norm(value) {
@@ -274,7 +344,7 @@
       for (const group of GROUPS) {
         const button = document.createElement('button');
         button.type = 'button';
-        button.className = 'group-tab';
+        button.className = 'tab' + (group.id === activeGroup ? ' active' : '');
         button.textContent = group.label;
         button.setAttribute('aria-pressed', String(group.id === activeGroup));
         button.addEventListener('click', () => {
@@ -288,6 +358,7 @@
     function renderPeople() {
       const group = GROUPS.find(item => item.id === activeGroup);
       const selected = selections[activeGroup];
+      document.querySelector('#staff-caption').textContent = selected.size + ' nhân sự được chọn · ' + group.label;
       groupHint.textContent = group.label + ' · Đã chọn ' + selected.size + ' người.' +
         (group.duty ? ' Chỉ hiện người đang làm M7, A3 hoặc N11.' : '');
       const query = norm(peopleSearch.value);
@@ -318,6 +389,7 @@
     }
     function updateSelectionCount() {
       const group = GROUPS.find(item => item.id === activeGroup);
+      document.querySelector('#staff-caption').textContent = selections[activeGroup].size + ' nhân sự được chọn · ' + group.label;
       groupHint.textContent = group.label + ' · Đã chọn ' + selections[activeGroup].size + ' người.' +
         (group.duty ? ' Chỉ hiện người đang làm M7, A3 hoặc N11.' : '');
     }
@@ -328,6 +400,8 @@
     }
     function renderResults() {
       resultsEl.replaceChildren();
+      document.querySelector('#results-count').textContent = '';
+      document.querySelector('#results-date').textContent = '';
       if (!currentTarget) return;
       const group = GROUPS.find(item => item.id === activeGroup);
       const selected = people.filter(person => selections[activeGroup].has(person.key));
@@ -341,6 +415,8 @@
       statusEl.textContent = group.label + ' · ' + String(currentTarget.day).padStart(2, '0') + '/' +
         String(currentTarget.month).padStart(2, '0') + '/' + currentTarget.year;
       statusEl.className = 'ok';
+      document.querySelector('#results-date').textContent = statusEl.textContent;
+      statusEl.textContent = '';
       if (!selected.length || !count) {
         const message = document.createElement('p');
         message.className = 'empty';
@@ -349,23 +425,40 @@
         resultsEl.append(message);
         return;
       }
+      document.querySelector('#results-count').textContent = shifts.filter(s => buckets[s.code].length).length + ' ca';
       for (const shift of shifts) {
         const names = buckets[shift.code];
         if (!names.length) continue;
         const card = document.createElement('article');
-        card.className = 'result';
+        card.className = 'shift-item';
+        card.style.setProperty('--shift', ({M7:'#f5d46f',A3:'#5fe1e4',N11:'#ad91ff',D8:'#c5b2ff',D9:'#ffb889',N10:'#9cc8ff',O:'#9fb1c8','?':'#9fb1c8'})[shift.code]);
+        const inner = document.createElement('div'); inner.className = 'shift-card';
         const badge = document.createElement('div');
-        badge.className = 'badge ' + shift.className;
-        badge.textContent = shift.code;
-        const content = document.createElement('div');
+        badge.className = 'shift-badge';
+        const iconPath = shift.code.startsWith('N')
+          ? '<path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/>'
+          : shift.code === 'A3'
+            ? '<circle cx="12" cy="12" r="4"/><path d="M4 19h16M3 15h18"/>'
+            : shift.code === 'O' || shift.code === '?'
+              ? '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+              : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>';
+        badge.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">' + iconPath + '</svg>';
+        const badgeCode = document.createElement('span');
+        badgeCode.textContent = shift.code;
+        badge.append(badgeCode);
+        const content = document.createElement('div'); content.className = 'shift-content';
         const title = document.createElement('p');
-        title.className = 'shift-title';
+        title.className = 'shift-heading';
         title.textContent = shift.label;
         const list = document.createElement('p');
-        list.className = 'names';
+        list.className = 'shift-people';
         list.textContent = names.join(', ');
         content.append(title, list);
-        card.append(badge, content);
+        const countLabel = document.createElement('div');
+        countLabel.className = 'shift-count';
+        countLabel.textContent = names.length + ' nhân sự';
+        content.append(countLabel);
+        inner.append(badge, content); card.append(inner);
         resultsEl.append(card);
       }
     }
@@ -375,7 +468,7 @@
       saveSelections();
       renderGroup();
     });
-    document.querySelector('#select-none').addEventListener('click', () => {
+    document.querySelector('#clear-all').addEventListener('click', () => {
       selections[activeGroup].clear();
       saveSelections();
       renderGroup();
@@ -387,6 +480,8 @@
       people = [];
       renderPeople();
       resultsEl.replaceChildren();
+      document.querySelector('#results-date').textContent = '';
+      document.querySelector('#results-count').textContent = '';
       statusEl.textContent = 'Đang đọc lịch từ Google Sheet…';
       statusEl.className = '';
       try {
@@ -411,6 +506,12 @@
     renderGroup();
     setTodayDefaults();
     form.requestSubmit();
-  </script>
+  
+const staffToggle=document.querySelector("#staff-toggle"),staffPanel=document.querySelector("#staff-panel");
+function setStaffOpen(open){staffToggle.setAttribute("aria-expanded",String(open));staffPanel.hidden=!open}
+staffToggle.addEventListener("click",()=>setStaffOpen(staffPanel.hidden));
+document.querySelector("#close-staff").addEventListener("click",()=>setStaffOpen(false));
+
+</script>
 </body>
 </html>
