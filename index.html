@@ -37,6 +37,18 @@
     .shift-title { margin:0; color:#b7c4d7; font-size:.83rem }
     .names { margin:2px 0 0; font-weight:700; font-size:1.08rem }
     footer { margin-top:18px; color:#73869f; font-size:.78rem }
+    .group-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 12px }
+    .group-tab, .secondary { background:#17263b; color:var(--text); border:1px solid var(--line); min-height:40px; padding:0 13px; font-size:.9rem }
+    .group-tab[aria-pressed="true"] { background:var(--accent); color:#06221e; border-color:var(--accent) }
+    .settings { margin-top:12px; border:1px solid var(--line); border-radius:12px; padding:12px }
+    summary { cursor:pointer; font-weight:700 }
+    .settings input[type="search"] { margin-top:12px }
+    .settings-actions { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 }
+    #people-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:6px; max-height:260px; overflow:auto }
+    #people-list label { display:flex; align-items:center; gap:8px; margin:0; padding:7px; font-size:.9rem; font-weight:500; cursor:pointer }
+    #people-list input { width:18px; height:18px; min-height:0; accent-color:var(--accent) }
+    .d8 { background:#c5b2ff } .d9 { background:#ffb889 } .n10 { background:#9cc8ff } .off { background:#9fb1c8 }
+    .empty { color:var(--muted); margin:10px 0 }
     @media (max-width:620px) { main{padding:30px 12px 48px}.controls{grid-template-columns:minmax(0,1fr);gap:10px}.controls button{grid-column:1;width:100%}.panel{padding:16px}label{margin-bottom:5px}.controls input{min-height:46px;padding-inline:10px;font-size:15px} }
   </style>
 </head>
@@ -44,7 +56,7 @@
   <main>
     <div class="eyebrow">Lịch phân ca</div>
     <h1>Hôm nay ai làm?</h1>
-    <p class="intro">Chọn ngày để xem nhân sự theo ca. Chỉ hiện M7, A3 và N11; ca D8 được bỏ qua.</p>
+    <p class="intro">Chọn ngày và nhóm để xem lịch của bộ phận kỹ thuật. Bạn có thể chọn thành viên cho từng nhóm.</p>
     <section class="panel" aria-label="Tra cứu lịch làm">
       <form id="search-form">
         <div class="controls">
@@ -57,10 +69,21 @@
         </div>
       </form>
       <p class="hint">Chu kỳ chạy từ ngày 26 đến ngày 25 tháng sau. Chọn tháng chứa ngày 26 đầu chu kỳ.</p>
+      <div class="group-tabs" id="group-tabs" aria-label="Nhóm kỹ thuật"></div>
+      <details class="settings">
+        <summary>Chọn nhân sự cho nhóm đang xem</summary>
+        <p class="hint" id="group-hint"></p>
+        <input id="people-search" type="search" placeholder="Tìm tên hoặc MSNV" aria-label="Tìm nhân sự">
+        <div class="settings-actions">
+          <button type="button" class="secondary" id="select-all">Chọn tất cả</button>
+          <button type="button" class="secondary" id="select-none">Bỏ chọn tất cả</button>
+        </div>
+        <div id="people-list"></div>
+      </details>
       <div id="status" role="status" aria-live="polite"></div>
       <div id="results" aria-live="polite"></div>
     </section>
-    <footer>A project by Thanh Nghiep</footer>
+    <footer></footer>
   </main>
   <script>
     const SHEET_ID = '1LQVzi2Qgtl3-uGmV7IOhqGpwpCpmXd02zaKJkVnsy0c';
@@ -68,8 +91,43 @@
     const SHIFTS = [
       { code: 'M7', label: 'Ca M7', className: 'm7' },
       { code: 'A3', label: 'Ca A3', className: 'a3' },
-      { code: 'N11', label: 'Ca N11', className: 'n11' }
+      { code: 'N11', label: 'Ca N11', className: 'n11' },
+      { code: 'D8', label: 'Ca D8', className: 'd8' },
+      { code: 'D9', label: 'Ca D9', className: 'd9' },
+      { code: 'N10', label: 'Ca N10', className: 'n10' },
+      { code: 'O', label: 'Nghỉ', className: 'off' },
+      { code: '?', label: 'Chưa có ca', className: 'off' }
     ];
+    const GROUPS = [
+      { id: 'duty', label: 'Trực ca', duty: true },
+      { id: 'wood', label: 'Mộc' },
+      { id: 'construction', label: 'AC Điện' },
+      { id: 'mechanical', label: 'Cơ khí' }
+    ];
+    const STORAGE_KEY = 'technical-shift-groups-v1';
+    const groupTabs = document.querySelector('#group-tabs');
+    const peopleList = document.querySelector('#people-list');
+    const peopleSearch = document.querySelector('#people-search');
+    const groupHint = document.querySelector('#group-hint');
+    let activeGroup = GROUPS[0].id;
+    let people = [];
+    let currentTarget = null;
+    const selections = Object.fromEntries(GROUPS.map(group => [group.id, new Set()]));
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      for (const group of GROUPS) {
+        if (Array.isArray(saved[group.id])) selections[group.id] = new Set(saved[group.id].filter(id => typeof id === 'string'));
+      }
+    } catch (_) { /* Storage may be unavailable or contain invalid data. */ }
+    function saveSelections() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Object.fromEntries(
+          GROUPS.map(group => [group.id, [...selections[group.id]]])
+        )));
+      } catch (_) {
+        groupHint.textContent = 'Thiết bị không lưu được lựa chọn sau khi đóng trang.';
+      }
+    }
     const form = document.querySelector('#search-form');
     const statusEl = document.querySelector('#status');
     const resultsEl = document.querySelector('#results');
@@ -193,20 +251,107 @@
       }
       return { col, year, month, day };
     }
-    function showResults(layout, target) {
-      const buckets = Object.fromEntries(SHIFTS.map(shift => [shift.code, []]));
+    function readPeople(layout, target) {
+      const header = layout.grid[layout.headerIndex];
+      const idCol = header.findIndex(cell => norm(textOf(cell)) === 'msnv');
+      const roster = [];
+      const seen = new Set();
       for (let r = layout.headerIndex + 1; r < layout.grid.length; r++) {
         const row = layout.grid[r] || [];
         const name = textOf(row[layout.nameCol]);
         if (!name) continue;
+        const employeeId = idCol >= 0 ? textOf(row[idCol]) : '';
+        const key = employeeId ? 'id:' + employeeId : 'name:' + name;
+        if (seen.has(key)) continue;
+        seen.add(key);
         const shift = textOf(row[target.col]).toUpperCase().replace(/\s+/g, '');
-        if (Object.hasOwn(buckets, shift)) buckets[shift].push(name);
+        roster.push({ key, name, employeeId, shift });
       }
+      return roster;
+    }
+    function renderTabs() {
+      groupTabs.replaceChildren();
+      for (const group of GROUPS) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'group-tab';
+        button.textContent = group.label;
+        button.setAttribute('aria-pressed', String(group.id === activeGroup));
+        button.addEventListener('click', () => {
+          activeGroup = group.id;
+          peopleSearch.value = '';
+          renderGroup();
+        });
+        groupTabs.append(button);
+      }
+    }
+    function renderPeople() {
+      const group = GROUPS.find(item => item.id === activeGroup);
+      const selected = selections[activeGroup];
+      groupHint.textContent = group.label + ' · Đã chọn ' + selected.size + ' người.' +
+        (group.duty ? ' Chỉ hiện người đang làm M7, A3 hoặc N11.' : '');
+      const query = norm(peopleSearch.value);
+      peopleList.replaceChildren();
+      const filtered = people.filter(person => norm(person.name + ' ' + person.employeeId).includes(query));
+      if (!filtered.length) {
+        const message = document.createElement('p');
+        message.className = 'empty';
+        message.textContent = people.length ? 'Không tìm thấy nhân sự.' : 'Chưa tải được danh sách nhân sự.';
+        peopleList.append(message);
+      }
+      for (const person of filtered) {
+        const label = document.createElement('label');
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = selected.has(person.key);
+        checkbox.addEventListener('change', () => {
+          checkbox.checked ? selected.add(person.key) : selected.delete(person.key);
+          saveSelections();
+          updateSelectionCount();
+          renderResults();
+        });
+        const name = document.createElement('span');
+        name.textContent = person.name + (person.employeeId ? ' · ' + person.employeeId : '');
+        label.append(checkbox, name);
+        peopleList.append(label);
+      }
+    }
+    function updateSelectionCount() {
+      const group = GROUPS.find(item => item.id === activeGroup);
+      groupHint.textContent = group.label + ' · Đã chọn ' + selections[activeGroup].size + ' người.' +
+        (group.duty ? ' Chỉ hiện người đang làm M7, A3 hoặc N11.' : '');
+    }
+    function renderGroup() {
+      renderTabs();
+      renderPeople();
+      renderResults();
+    }
+    function renderResults() {
       resultsEl.replaceChildren();
-      let count = 0;
-      for (const shift of SHIFTS) {
+      if (!currentTarget) return;
+      const group = GROUPS.find(item => item.id === activeGroup);
+      const selected = people.filter(person => selections[activeGroup].has(person.key));
+      const shifts = group.duty ? SHIFTS.filter(shift => ['M7', 'A3', 'N11'].includes(shift.code)) : SHIFTS;
+      const buckets = Object.fromEntries(shifts.map(shift => [shift.code, []]));
+      for (const person of selected) {
+        const code = SHIFTS.some(shift => shift.code === person.shift && shift.code !== '?') ? person.shift : '?';
+        if (Object.hasOwn(buckets, code)) buckets[code].push(person.name);
+      }
+      const count = Object.values(buckets).reduce((sum, names) => sum + names.length, 0);
+      statusEl.textContent = group.label + ' · ' + String(currentTarget.day).padStart(2, '0') + '/' +
+        String(currentTarget.month).padStart(2, '0') + '/' + currentTarget.year;
+      statusEl.className = 'ok';
+      if (!selected.length || !count) {
+        const message = document.createElement('p');
+        message.className = 'empty';
+        message.textContent = !selected.length ? 'Mở “Chọn nhân sự cho nhóm đang xem” để thêm thành viên.' :
+          'Không có thành viên trong các ca hiển thị hôm đó.';
+        resultsEl.append(message);
+        return;
+      }
+      for (const shift of shifts) {
         const names = buckets[shift.code];
-        count += names.length;
+        if (!names.length) continue;
         const card = document.createElement('article');
         card.className = 'result';
         const badge = document.createElement('div');
@@ -218,34 +363,52 @@
         title.textContent = shift.label;
         const list = document.createElement('p');
         list.className = 'names';
-        list.textContent = names.length ? names.join(', ') : 'Không có người được phân ca';
+        list.textContent = names.join(', ');
         content.append(title, list);
         card.append(badge, content);
         resultsEl.append(card);
       }
-      statusEl.textContent = 'Kết quả ngày ' + String(target.day).padStart(2, '0') + '/' + String(target.month).padStart(2, '0') + '/' + target.year + (count ? '' : ' · Không có người ở ba ca được chọn');
-      statusEl.className = 'ok';
     }
+    peopleSearch.addEventListener('input', renderPeople);
+    document.querySelector('#select-all').addEventListener('click', () => {
+      for (const person of people) selections[activeGroup].add(person.key);
+      saveSelections();
+      renderGroup();
+    });
+    document.querySelector('#select-none').addEventListener('click', () => {
+      selections[activeGroup].clear();
+      saveSelections();
+      renderGroup();
+    });
     form.addEventListener('submit', async event => {
       event.preventDefault();
       const serial = ++requestSerial;
+      currentTarget = null;
+      people = [];
+      renderPeople();
       resultsEl.replaceChildren();
       statusEl.textContent = 'Đang đọc lịch từ Google Sheet…';
       statusEl.className = '';
       try {
         const dateValue = dateInput.value;
+        const cycleValue = cycleMonthInput.value;
         const payload = await loadSheet();
         if (serial !== requestSerial) return;
         if (!payload?.table) throw new Error('Google không trả về bảng dữ liệu. Hãy kiểm tra quyền chia sẻ của sheet.');
         const layout = readLayout(payload.table);
-        const target = targetColumn(layout, dateValue, document.querySelector('#cycle-month').value);
-        showResults(layout, target);
+        const target = targetColumn(layout, dateValue, cycleValue);
+        people = readPeople(layout, target);
+        currentTarget = target;
+        renderGroup();
       } catch (error) {
         if (serial !== requestSerial) return;
+        people = [];
+        renderPeople();
         statusEl.textContent = error.message || 'Có lỗi khi đọc lịch.';
         statusEl.className = 'error';
       }
     });
+    renderGroup();
     setTodayDefaults();
     form.requestSubmit();
   </script>
