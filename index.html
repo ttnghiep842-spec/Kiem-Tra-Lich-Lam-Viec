@@ -39,10 +39,34 @@
 .picker-grid .chosen{background:var(--mint);color:#08252a}
 .picker-week{font-size:11px;color:var(--sub);padding:4px 0}
 </style>
+<style>
+#week:before{display:none}#week[hidden]{display:none}
+#week input:not([type=checkbox]),#week button{background:#142d44;border:1px solid var(--stroke);border-radius:12px;color:var(--ink);min-height:44px;padding:8px 13px;min-width:0}
+#weekSearch,#weekDate{width:100%;font-size:16px}
+#choices{max-height:190px;overflow:auto;margin:10px 0}
+#choices label{display:flex;align-items:center;gap:10px;min-height:44px;overflow-wrap:anywhere}
+#choices input{accent-color:var(--mint);width:18px;height:18px;flex:none}
+#days{overflow-x:auto;scroll-padding-left:116px;margin:0 -9px;scrollbar-width:thin}
+#days table{table-layout:fixed;border-collapse:separate;border-spacing:0;width:100%;min-width:424px;font-size:12px;text-align:center;border:1px solid var(--stroke);border-radius:10px}
+#days th,#days td{padding:0;border-right:1px solid var(--stroke);border-bottom:1px solid var(--stroke);height:36px;overflow-wrap:anywhere}
+#days thead th{background:#21405a;padding:6px 0;line-height:1.5}
+#days th:first-child{position:sticky;left:0;width:114px;text-align:left;padding:6px 8px;background:#193249;z-index:1;box-shadow:2px 0 4px #08132155}
+#days thead th:last-child,#days .rest{background:#762c40;color:#fff1f2}
+#days .missing{color:#8198af;background:#102137}
+#days tbody tr:nth-child(even){background:#ffffff06}
+
+
+
+#weekTitle{color:var(--mint)}
+
+
+</style>
+
 </head>
 <body>
 <div class="ambient"></div>
 <main class="app">
+  
   <section class="hero"><p class="eyebrow">LỊCH PHÂN CA</p><h1 class="hello">Hôm nay <span class="today">ai làm?</span></h1><p class="hero-sub">Xem lịch trực nhanh theo ngày, nhóm và nhân sự.</p></section>
   <section class="date-panel" aria-label="Tra cứu lịch phân ca"><div class="date-top"><div class="date-title">Tra cứu lịch trực</div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18"/></svg></div><form id="search-form"><div class="searchfields"><div><button type="button" class="picker-field" id="pick-date" aria-haspopup="dialog"><span class="muted-label">Ngày cần tìm</span><span class="picker-value"><span id="date-display"></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18"/></svg></span></button><input id="work-date" type="hidden"></div><div><button type="button" class="picker-field" id="pick-cycle" aria-haspopup="dialog"><span class="muted-label">Đầu chu kỳ (26)</span><span class="picker-value"><span id="cycle-display"></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18"/></svg></span></button><input id="cycle-month" type="hidden"></div></div><button class="primary" type="submit">Tìm ca</button></form><p class="tiny">Chu kỳ: từ ngày 26 của tháng đã chọn đến ngày 25 tháng sau.</p></section>
   <div class="section-label"><span>Nhóm làm việc</span><span>Chọn bộ phận</span></div>
@@ -50,7 +74,19 @@
   <button id="staff-toggle" class="staff-toggle" aria-expanded="false" aria-controls="staff-panel" type="button"><div class="staff-left"><div class="staff-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M2 20v-2a6 6 0 0 1 12 0v2M17 11a3 3 0 1 0-1-5.8M17 14a5 5 0 0 1 5 5v1"/></svg></div><div><div class="staff-title">Chọn nhân sự cho nhóm</div><div class="staff-caption" id="staff-caption">Tất cả nhân sự</div></div></div><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
   <section id="staff-panel" class="staff-panel" hidden><p class="tiny" id="group-hint"></p><input id="people-search" type="search" placeholder="Tìm tên hoặc MSNV" aria-label="Tìm nhân sự"><div id="people-list" class="staff-choices"></div><div class="staff-actions"><button type="button" class="sm-button" id="select-all">Chọn tất cả</button><button type="button" class="sm-button" id="clear-all">Bỏ chọn</button><button type="button" class="sm-button" id="close-staff">Đóng</button></div></section>
   <section aria-label="Kết quả tra cứu"><div class="results-head"><div><div class="results-label">Dòng thời gian ca làm</div><div class="results-date" id="results-date"></div></div><div class="results-count" id="results-count"></div></div><div id="status" role="status" aria-live="polite"></div><div id="results" class="timeline"></div></section>
-  <p class="note">Lịch được lấy từ Google Sheets. Lựa chọn nhân sự được lưu trên thiết bị này.</p>
+  <button type="button" class="staff-toggle" id="weekToggle" aria-expanded="false" aria-controls="week">Xem ca làm của… <span>▾</span></button>
+<section class="date-panel" id="week" hidden>
+  <div class="picker-nav"><button aria-label="Tuần trước" id="backWeek">‹</button><input type="date" aria-label="Chọn ngày trong tuần" id="weekDate"><button aria-label="Tuần sau" id="nextWeek">›</button></div>
+  <h3 id="weekTitle"></h3>
+  <input type="search" id="weekSearch" placeholder="Tìm tên hoặc MSNV" aria-label="Tìm người xem ca">
+  <div id="choices"></div>
+  <div class="staff-actions"><button class="sm-button" id="clearWeek">Bỏ chọn</button><button class="sm-button" id="reloadWeek">Tải lại</button></div>
+  <p id="weekInfo" class="tiny" role="status"></p>
+
+  <div id="days"></div>
+</section>
+
+<p class="note">Lịch được lấy từ Google Sheets. Lựa chọn nhân sự được lưu trên thiết bị này.</p>
 </main>
 <dialog id="picker-dialog" class="picker-dialog" aria-labelledby="picker-title">
   <div class="picker-head"><strong id="picker-title"></strong><button type="button" id="picker-close" aria-label="Đóng">✕</button></div>
@@ -242,7 +278,8 @@
       const m = s.match(/^(?:thu\s*)?(2|3|4|5|6|7)$/);
       return m ? Number(m[1]) - 1 : null;
     }
-    function loadSheet() {
+    function loadSheet(dateRowOnly = false) {
+
       return new Promise((resolve, reject) => {
         const callback = '__schedule_' + Date.now() + '_' + Math.random().toString(36).slice(2);
         const script = document.createElement('script');
@@ -262,7 +299,7 @@
         };
         script.onerror = () => finish(new Error('Không tải được Google Sheet. Hãy kiểm tra quyền xem bằng liên kết và kết nối mạng.'));
         const tqx = encodeURIComponent('out:json;responseHandler:' + callback);
-        script.src = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=' + tqx + '&gid=' + SHEET_GID + '&headers=1';
+        script.src = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=' + tqx + '&gid=' + SHEET_GID + (dateRowOnly ? '&headers=0&range=C1:AG1' : '&headers=1');
         document.head.appendChild(script);
       });
     }
@@ -285,8 +322,7 @@
         if (found >= 0) { headerIndex = r; nameCol = found; break; }
       }
       if (headerIndex < 0) {
-        const preview = grid.slice(0, 3).map((row, ri) => 'hàng ' + (ri + 1) + ': ' + row.map((cell, ci) => ci + '=' + textOf(cell)).filter(x => !x.endsWith('=')).join(' | ')).join(' / ');
-        throw new Error('Không tìm thấy ô “Tên” ở hàng tiêu đề nhân viên. Google trả về: ' + (preview || 'trống'));
+        throw new Error('Không tìm thấy tiêu đề Tên.');
       }
       // In this sheet, A is employee ID and B is name. If GViz omitted blank A2,
       // alignment above restores B to index 1; use the detected name column.
@@ -335,7 +371,7 @@
         if (seen.has(key)) continue;
         seen.add(key);
         const shift = textOf(row[target.col]).toUpperCase().replace(/\s+/g, '');
-        roster.push({ key, name, employeeId, shift });
+        roster.push({ rowIndex:r, key, name, employeeId, shift });
       }
       return roster;
     }
@@ -491,6 +527,7 @@
         if (serial !== requestSerial) return;
         if (!payload?.table) throw new Error('Google không trả về bảng dữ liệu. Hãy kiểm tra quyền chia sẻ của sheet.');
         const layout = readLayout(payload.table);
+        if (payload.cycle && payload.cycle !== cycleValue) throw Error('Bảng hiện có chu kỳ từ ' + printDate(payload.cycle+'-26'));
         const target = targetColumn(layout, dateValue, cycleValue);
         people = readPeople(layout, target);
         currentTarget = target;
@@ -505,6 +542,153 @@
     });
     renderGroup();
     setTodayDefaults();
+const ui = id => document.getElementById(id);
+const chosen = new Set();
+let weekData, weekSerial = 0;
+const iso = time => new Date(time).toISOString().slice(0,10);
+const printDate = s => s.split('-').reverse().join('/');
+const DAY = 86400000;
+function showChoices() {
+  const list = ui('choices');
+  list.replaceChildren();
+  const query = norm(ui('weekSearch').value);
+  for (const person of weekData.roster) {
+    const title = person.name + (person.employeeId ? ' · ' + person.employeeId : '');
+    if (!norm(title).includes(query)) continue;
+    const label = document.createElement('label');
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.checked = chosen.has(person.key);
+    box.onchange = () => {
+      if (box.checked) chosen.add(person.key);
+      else chosen.delete(person.key);
+      drawWeek();
+    };
+    label.append(box,title);
+    list.append(label);
+  }
+  if (!list.children.length) list.textContent = 'Không tìm thấy nhân viên.';
+}
+function drawWeek() {
+  const area = ui('days');
+  area.replaceChildren();
+  const date = new Date(ui('weekDate').value);
+  if (isNaN(date)) { ui('weekTitle').textContent = 'Chọn ngày trong tuần'; return; }
+  const monday = +date - ((date.getUTCDay()+6)%7)*DAY;
+  ui('weekTitle').textContent = printDate(iso(monday))+' – '+printDate(iso(monday+6*DAY));
+  if (!weekData) return;
+  const {layout,roster,cycle} = weekData;
+  const selected = roster.filter(p => chosen.has(p.key));
+  const info = ui('weekInfo');
+  info.textContent = 'Chu kỳ từ '+printDate(cycle+'-26')+' · '+ (selected.length ? 'Đã chọn '+selected.length+' người.' : 'Chọn ít nhất một người.');
+  if (!selected.length) return;
+  const table = document.createElement('table');
+  table.setAttribute('aria-label','Lịch tuần '+ui('weekTitle').textContent);
+  const head = table.createTHead().insertRow();
+  function header(row, text, scope) {
+    const th = document.createElement('th');
+    th.scope = scope;
+    th.textContent = text;
+    row.append(th);
+    return th;
+  }
+  header(head,'Nhân viên','col');
+  const columns = Array.from({length:7},(_,i) => {
+    const day = iso(monday+i*DAY);
+    const th = header(head,i===6?'CN':'T'+(i+2),'col');
+    th.append(document.createElement('br'),printDate(day).slice(0,5));
+    try { return {day,col:targetColumn(layout,day,cycle).col}; }
+    catch { return {day,col:null}; }
+  });
+  const body = table.createTBody();
+  for (const p of selected) {
+    const row = body.insertRow();
+    header(row,p.name,'row');
+    for (const {day,col} of columns) {
+      const cell = row.insertCell();
+      if (col === null) {
+        cell.className = 'missing';
+        cell.textContent = '—';
+        continue;
+      }
+      const before = textOf(layout.grid[p.rowIndex][col]);
+      const code = before.toUpperCase();
+      if (code === 'O') cell.className = 'rest';
+      const chip = document.createElement('strong');
+      chip.textContent = code || '·';
+      const description = code === 'O' ? 'Nghỉ' : code || 'Chưa có ca';
+      chip.setAttribute('aria-label',[p.name,printDate(day),description].join(', '));
+
+      cell.append(chip);
+    }
+  }
+  info.textContent += ' O = nghỉ, · = chưa có ca.';
+  if (columns.some(c => c.col === null)) info.textContent += ' — = không có dữ liệu ngày này.';
+  area.append(table);
+  const first = columns.findIndex(c => c.col !== null);
+  area.scrollLeft = first > 0 ? head.cells[first+1].offsetLeft - head.cells[1].offsetLeft : 0;
+}
+async function loadWeekData() {
+
+  // GViz headers=1 only supplies the displayed day number. Read raw dates separately.
+  const [data, dates] = await Promise.all([loadSheet(), loadSheet(true)]);
+  const cells = dates.table?.rows?.[0]?.c || [];
+  const raw = cells.map(cell => {
+    const match = /^Date\((\d{4}),(\d+),(\d+)\)$/.exec(cell?.v);
+    return match ? Date.UTC(+match[1],+match[2],+match[3]) : NaN;
+  });
+  if (!Number.isFinite(raw[0]) || new Date(raw[0]).getUTCDate() !== 26)
+    throw Error('Không đọc được ngày đầu chu kỳ từ bảng. Hãy tải lại.');
+  const start = new Date(raw[0]);
+  const end = Date.UTC(start.getUTCFullYear(),start.getUTCMonth()+1,26);
+  const layout = readLayout(data.table);
+  for (let time=raw[0], i=0; time<end; time+=DAY,i++) {
+    const date = new Date(time);
+    const col = i+2;
+    const weekday = layout.weekdays.get(col);
+    if (raw[i] !== time || layout.days[col]?.day !== date.getUTCDate() ||
+        (weekday != null && weekday !== date.getUTCDay()))
+      throw Error('Ngày và thứ trong bảng chưa khớp. Hãy tải lại lịch.');
+  }
+  return {...data, cycle:iso(raw[0]).slice(0,7)};
+}
+async function refreshWeek() {
+  const token = ++weekSerial;
+  weekData = null;
+  ui('choices').replaceChildren();
+  drawWeek();
+  ui('weekInfo').textContent = 'Đang tải lịch…';
+  try {
+    const data = await loadWeekData();
+    if (token !== weekSerial) return;
+    const layout = readLayout(data.table);
+    const roster = readPeople(layout,layout.first26);
+    weekData = {layout,roster,cycle:data.cycle};
+    showChoices();
+    drawWeek();
+  } catch (e) {
+    if (token === weekSerial) ui('weekInfo').textContent = e.message;
+  }
+}
+ui('weekToggle').onclick = () => {
+  const panel = ui('week');
+  panel.hidden = !panel.hidden;
+  ui('weekToggle').setAttribute('aria-expanded',String(!panel.hidden));
+  if (!panel.hidden) {
+    ui('weekDate').value = dateInput.value;
+
+    refreshWeek();
+  }
+};
+ui('weekSearch').oninput = () => { if (weekData) showChoices(); };
+ui('clearWeek').onclick = () => { chosen.clear(); if (weekData) showChoices(); drawWeek(); };
+ui('reloadWeek').onclick = refreshWeek;
+ui('weekDate').onchange = drawWeek;
+for (const delta of [-7,7]) ui(delta<0?'backWeek':'nextWeek').onclick = () => {
+  const input = ui('weekDate');
+  input.value = iso(Date.parse(input.value || dateInput.value)+delta*DAY);
+  drawWeek();
+};
     form.requestSubmit();
   
 const staffToggle=document.querySelector("#staff-toggle"),staffPanel=document.querySelector("#staff-panel");
